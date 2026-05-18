@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canal de Confianza — HOSTECH</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#faf8fb;color:#2d1f2e;min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{background:#1a1a1a;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fad83f;font-size:14px;font-weight:700;letter-spacing:.08em}
+.sub{color:#a08aaa;font-size:12px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#2d1f2e 0%,#4a2060 60%,#6b3080 100%);padding:0;border-bottom:4px solid #D01C77;display:flex;align-items:stretch;min-height:220px}
+.hero-text{padding:36px 32px;flex:1}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#D01C77;margin-bottom:10px}
+.hero h1{font-size:28px;font-weight:800;color:#fff;line-height:1.15}
+.hero h1 span{color:#ffc8e0}
+.hero p{margin-top:10px;color:#c9aed9;font-size:13px;max-width:420px;line-height:1.65}
+.hero-illustration{width:200px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:20px;opacity:.92}
+
+/* ── BANNER PRIVACIDAD ── */
+.privacidad-banner{background:#f5f0f7;border-left:4px solid #D01C77;padding:12px 20px;display:flex;align-items:flex-start;gap:12px}
+.privacidad-banner p{color:#6b3a5a;font-size:12px;line-height:1.6}
+.privacidad-banner strong{color:#D01C77}
+.lock-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* ── MAIN ── */
+.main{max-width:680px;margin:0 auto;padding:36px 16px 60px}
+.form-section{margin-bottom:28px}
+.form-label{font-size:13px;font-weight:700;color:#2d1f2e;margin-bottom:6px;display:block}
+.form-hint{font-size:11px;color:#9a7aaa;margin-bottom:10px;line-height:1.5}
+.optional-tag{display:inline-block;font-size:10px;font-weight:700;background:#f0e6f5;color:#9a7aaa;padding:1px 7px;border-radius:8px;margin-left:6px;vertical-align:middle}
+
+/* ── TIPO CARDS ── */
+.tipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tipo-card{border:1.5px solid #101010;border-radius:12px;padding:14px 12px;cursor:pointer;background:#fff;transition:all .18s;user-select:none;text-align:center}
+.tipo-card:hover{border-color:#D01C77;background:#fff0f6;transform:translateY(-1px);box-shadow:0 4px 14px rgba(208,28,119,.12)}
+.tipo-card.selected{border-color:#D01C77;background:#fff0f6;box-shadow:0 0 0 3px rgba(208,28,119,.15)}
+.tipo-card.selected .tipo-name{color:#D01C77}
+.tipo-icon{font-size:22px;margin-bottom:6px;line-height:1}
+.tipo-name{font-size:12px;font-weight:700;color:#2d1f2e;line-height:1.3}
+.tipo-desc{font-size:10px;color:#b89ab8;margin-top:3px;line-height:1.4}
+
+/* ── ÁREA PILLS ── */
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px}
+.area-pill{border:1.5px solid #101010;border-radius:8px;padding:8px 11px;cursor:pointer;background:#fff;transition:all .15s;user-select:none;display:flex;align-items:center;gap:7px}
+.area-pill:hover{border-color:#D01C77;background:#fff0f6}
+.area-pill.selected{border-color:#D01C77;background:#fff0f6}
+.area-pill.selected .area-name{color:#D01C77}
+.area-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.area-name{font-size:11px;font-weight:700;color:#6b3a5a;line-height:1.3}
+
+/* ── INPUTS ── */
+textarea{width:100%;border:1.5px solid #101010;border-radius:10px;padding:14px;font-size:13px;font-family:inherit;color:#2d1f2e;background:#fff;resize:vertical;min-height:130px;transition:border-color .15s;outline:none}
+textarea:focus{border-color:#D01C77;box-shadow:0 0 0 3px rgba(208,28,119,.08)}
+textarea::placeholder{color:#d4b8d4}
+input[type=text],input[type=email]{width:100%;border:1.5px solid #101010;border-radius:10px;padding:12px 14px;font-size:13px;font-family:inherit;color:#2d1f2e;background:#fff;transition:border-color .15s;outline:none}
+input[type=text]:focus,input[type=email]:focus{border-color:#D01C77;box-shadow:0 0 0 3px rgba(208,28,119,.08)}
+input::placeholder{color:#d4b8d4}
+
+.anonimo-note{background:#fff;border:1.5px solid #101010;border-left:4px solid #fad83f;border-radius:10px;padding:12px 14px;font-size:12px;color:#8a5a7a;line-height:1.6;margin-top:8px}
+
+.char-count{font-size:10px;color:#c8a8c8;text-align:right;margin-top:4px}
+.char-count.warning{color:#e8a020}
+.char-count.over{color:#dc2626}
+
+/* ── BOTÓN ── */
+.submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,#D01C77,#a8145e);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:all .18s;font-family:inherit;letter-spacing:.03em}
+.submit-btn:hover{background:linear-gradient(135deg,#e0258a,#c01870);box-shadow:0 6px 20px rgba(208,28,119,.3);transform:translateY(-1px)}
+.submit-btn:disabled{background:#d8c8d8;cursor:not-allowed;transform:none;box-shadow:none}
+
+.error-msg{background:#fff0f6;border:1.5px solid #f4a8c8;border-radius:8px;padding:10px 14px;font-size:12px;color:#c01870;margin-bottom:16px;display:none}
+.error-msg.show{display:block}
+
+/* ── PANTALLA ÉXITO ── */
+.success-screen{display:none;text-align:center;padding:56px 24px}
+.success-screen.show{display:block}
+.success-illustration{margin-bottom:20px}
+.success-title{font-size:22px;font-weight:800;color:#2d1f2e;margin-bottom:8px}
+.success-sub{font-size:14px;color:#8a6a9a;line-height:1.6;max-width:400px;margin:0 auto}
+.success-badge{display:inline-block;margin-top:20px;background:#fff0f6;border:1.5px solid #D01C77;color:#D01C77;font-size:12px;font-weight:700;padding:7px 18px;border-radius:20px}
+
+.divider{border:none;border-top:1.5px solid #eedde8;margin:8px 0 24px}
+.footer-note{text-align:center;margin-top:28px;font-size:11px;color:#b89ab8;line-height:1.7}
+
+/* ── SECCIÓN CARD (mensaje + separador) ── */
+.card-section{background:#fff;border:1.5px solid #101010;border-radius:14px;padding:20px;margin-bottom:28px}
+
+/* ── FOOTER ── */
+.site-footer{background:#2d1f2e;padding:20px 32px}
+.site-footer p{color:#6b4a6b;font-size:11px}
+.site-footer span{color:#fad83f;font-weight:700}
+
+/* ── MÓVIL ── */
+@media(max-width:600px){
+  .site-header{padding:12px 16px}
+  .brand{font-size:15px}
+  .sub{font-size:12px}
+
+  .hero-text{padding:28px 16px 24px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:14px}
+  .hero-illustration{width:130px;padding:12px}
+  .hero-eyebrow{font-size:11px}
+
+  .privacidad-banner{padding:12px 16px;gap:10px}
+  .privacidad-banner p{font-size:13px}
+
+  .main{padding:24px 14px 50px}
+
+  .form-label{font-size:15px}
+  .form-hint{font-size:13px}
+
+  .tipo-grid{grid-template-columns:1fr;gap:10px}
+  .tipo-card{padding:16px 14px;display:flex;align-items:center;gap:12px;text-align:left}
+  .tipo-icon{font-size:24px;margin-bottom:0;flex-shrink:0}
+  .tipo-name{font-size:15px}
+  .tipo-desc{font-size:12px}
+
+  .area-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .area-pill{padding:10px 10px}
+  .area-name{font-size:13px}
+
+  textarea{font-size:15px;min-height:150px;padding:14px}
+  input[type=text],input[type=email]{font-size:15px;padding:14px}
+
+  .anonimo-note{font-size:13px;padding:14px}
+  .optional-tag{font-size:11px}
+  .char-count{font-size:12px}
+
+  .card-section{padding:16px}
+
+  .submit-btn{padding:18px;font-size:17px;border-radius:14px}
+
+  .footer-note{font-size:12px}
+
+  .success-title{font-size:22px}
+  .success-sub{font-size:14px}
+  .success-badge{font-size:13px}
+
+  .site-footer{padding:16px}
+  .site-footer p{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">HOSTECH</div>
+  <div class="sub">Recursos Humanos</div>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Tu voz importa</p>
+    <h1>Canal de<br><span>Confianza</span></h1>
+    <p>Este es tu espacio seguro. Comparte lo que piensas con tu nombre o de forma completamente anónima — tú decides.</p>
+  </div>
+  <div class="hero-illustration">
+    <!-- Ilustración SVG: manos sosteniendo un corazón / escucha -->
+    <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="160" height="180">
+      <!-- Fondo suave -->
+      <circle cx="80" cy="85" r="70" fill="rgba(255,255,255,0.06)"/>
+      <!-- Cuerpo persona izquierda -->
+      <circle cx="52" cy="52" r="18" fill="#c8609a"/>
+      <path d="M28 110 Q28 82 52 82 Q76 82 76 110" fill="#c8609a"/>
+      <!-- Cuerpo persona derecha -->
+      <circle cx="108" cy="52" r="18" fill="#D01C77"/>
+      <path d="M84 110 Q84 82 108 82 Q132 82 132 110" fill="#D01C77"/>
+      <!-- Manos encontrándose -->
+      <path d="M60 108 Q65 118 80 122 Q95 118 100 108" stroke="#ffc8e0" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <!-- Corazón central -->
+      <path d="M80 95 C80 95 70 86 70 79 C70 74 74 71 80 76 C86 71 90 74 90 79 C90 86 80 95 80 95Z" fill="#fad83f"/>
+      <!-- Destellos -->
+      <circle cx="44" cy="38" r="2.5" fill="#ffc8e0" opacity="0.7"/>
+      <circle cx="116" cy="34" r="2" fill="#ffc8e0" opacity="0.5"/>
+      <circle cx="130" cy="58" r="1.5" fill="#fad83f" opacity="0.6"/>
+      <circle cx="30" cy="64" r="1.8" fill="#fad83f" opacity="0.5"/>
+      <!-- Texto inferior -->
+      <text x="80" y="148" text-anchor="middle" fill="#ffc8e0" font-size="10" font-family="Segoe UI, Arial" font-weight="600" opacity="0.8">Aquí te escuchamos</text>
+    </svg>
+  </div>
+</div>
+
+<div class="privacidad-banner">
+  <div class="lock-icon">🔒</div>
+  <p><strong>Tu privacidad está protegida.</strong> Este formulario no registra tu cuenta, tu sesión ni tu dirección IP. Solo RH y Dirección General tienen acceso a los mensajes. Identificarte es completamente opcional.</p>
+</div>
+
+<div class="main">
+
+  <div id="formBody">
+    <div class="error-msg" id="errorMsg"></div>
+
+    <form id="buzónForm">
+      <input type="hidden" name="_subject" value="Nuevo mensaje en el Canal de Confianza">
+      <input type="hidden" name="_language" value="es">
+      <input type="hidden" name="tipo" id="tipoInput">
+      <input type="hidden" name="area_enfoque" id="areaInput" value="Sin categoría">
+
+      <!-- TIPO DE MENSAJE -->
+      <div class="form-section">
+        <label class="form-label">¿Qué quieres compartir?</label>
+        <div class="form-hint">Elige la opción que mejor describe tu mensaje.</div>
+        <div class="tipo-grid">
+          <div class="tipo-card" data-val="Queja" onclick="selectTipo(this)">
+            <div class="tipo-icon">💬</div>
+            <div class="tipo-name">Queja</div>
+            <div class="tipo-desc">Algo que afecta mi trabajo o trato</div>
+          </div>
+          <div class="tipo-card" data-val="Sugerencia" onclick="selectTipo(this)">
+            <div class="tipo-icon">💡</div>
+            <div class="tipo-name">Sugerencia</div>
+            <div class="tipo-desc">Una idea para mejorar algo</div>
+          </div>
+          <div class="tipo-card" data-val="Denuncia" onclick="selectTipo(this)">
+            <div class="tipo-icon">🚨</div>
+            <div class="tipo-name">Denuncia</div>
+            <div class="tipo-desc">Falta grave o irregularidad</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÁREA DE ENFOQUE -->
+      <div class="form-section">
+        <label class="form-label">¿Sobre qué tema? <span style="color:#9a7aaa;font-weight:400;font-size:11px">(elige el que más se acerque)</span></label>
+        <div class="form-hint">Si no encaja en ninguno, déjalo sin seleccionar — RH lo clasificará con cariño.</div>
+        <div class="area-grid">
+          <div class="area-pill" data-val="Ambiente y clima laboral" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#D01C77"></div>
+            <div class="area-name">Ambiente y clima laboral</div>
+          </div>
+          <div class="area-pill" data-val="Procesos y operación" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#6b7fd4"></div>
+            <div class="area-name">Procesos y operación</div>
+          </div>
+          <div class="area-pill" data-val="Liderazgo y gestión" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#9b59b6"></div>
+            <div class="area-name">Liderazgo y gestión</div>
+          </div>
+          <div class="area-pill" data-val="Beneficios y condiciones" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#e8a020"></div>
+            <div class="area-name">Beneficios y condiciones</div>
+          </div>
+          <div class="area-pill" data-val="Comunicación interna" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#1D9E75"></div>
+            <div class="area-name">Comunicación interna</div>
+          </div>
+          <div class="area-pill" data-val="Instalaciones y recursos" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#c0938a"></div>
+            <div class="area-name">Instalaciones y recursos</div>
+          </div>
+          <div class="area-pill" data-val="Ética y conducta" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#c0392b"></div>
+            <div class="area-name">Ética y conducta</div>
+          </div>
+          <div class="area-pill" data-val="Sin categoría" onclick="selectArea(this)">
+            <div class="area-dot" style="background:#d4b8d4"></div>
+            <div class="area-name">Prefiero no categorizar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENSAJE -->
+      <div class="card-section">
+        <div class="form-section" style="margin-bottom:0">
+          <label class="form-label" for="mensaje">Tu mensaje <span style="color:#D01C77">*</span></label>
+          <div class="form-hint">Escribe con tus palabras. No hay respuestas correctas o incorrectas — solo tu voz.</div>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí lo que quieres compartir..." maxlength="2000" oninput="updateChar()"></textarea>
+          <div class="char-count" id="charCount">0 / 2000</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="form-section" style="margin-bottom:16px">
+          <label class="form-label" for="nombre">Tu nombre <span class="optional-tag">Opcional</span></label>
+          <div class="anonimo-note">Identificarte nos ayuda a responderte directamente. Si prefieres el anonimato, deja este campo vacío — tu mensaje llega igual y con el mismo peso.</div>
+          <div style="margin-top:10px">
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre o como quieras que te llamemos">
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-bottom:0">
+          <label class="form-label" for="correo">Tu correo <span class="optional-tag">Opcional</span></label>
+          <div class="form-hint">Solo si quieres recibir una respuesta directa. No se usará para ningún otro fin.</div>
+          <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com">
+        </div>
+      </div>
+
+      <button type="button" class="submit-btn" id="submitBtn" onclick="enviar()">Enviar mi mensaje 💌</button>
+
+      <div class="footer-note">
+        Al enviar, tu mensaje llega directamente a RH de forma confidencial.<br>
+        Este sitio no registra tu sesión, cuenta ni dirección IP.
+      </div>
+    </form>
+  </div>
+
+  <!-- PANTALLA ÉXITO -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-illustration">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+        <circle cx="60" cy="60" r="56" fill="#fff0f6"/>
+        <circle cx="60" cy="60" r="56" stroke="#D01C77" stroke-width="2" opacity="0.3"/>
+        <path d="M60 30 C60 30 42 46 42 58 C42 68 50 74 60 68 C70 74 78 68 78 58 C78 46 60 30 60 30Z" fill="#D01C77" opacity="0.15"/>
+        <path d="M60 36 C60 36 46 50 46 60 C46 68 52 73 60 69 C68 73 74 68 74 60 C74 50 60 36 60 36Z" fill="#D01C77"/>
+        <path d="M50 62 L57 70 L72 52" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="success-title">¡Tu mensaje fue enviado! 🌸</div>
+    <div class="success-sub">Gracias por compartirlo. Tu voz es importante para nosotras. Si dejaste tu correo, recibirás una respuesta en un máximo de 3 días hábiles.</div>
+    <div class="success-badge">🔒 Tu privacidad está protegida</div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p><span>HOSTECH</span> &middot; Recursos Humanos &middot; Canal de Confianza &middot; Versión 2</p>
+</footer>
+
+<script>
+var tipoSeleccionado = '';
+var areaSeleccionada = '';
+
+function selectTipo(el) {
+  document.querySelectorAll('.tipo-card').forEach(function(c){ c.classList.remove('selected'); });
+  el.classList.add('selected');
+  tipoSeleccionado = el.getAttribute('data-val');
+  document.getElementById('tipoInput').value = tipoSeleccionado;
+}
+
+function selectArea(el) {
+  if(el.classList.contains('selected')){
+    el.classList.remove('selected');
+    areaSeleccionada = '';
+    document.getElementById('areaInput').value = 'Sin categoría';
+  } else {
+    document.querySelectorAll('.area-pill').forEach(function(a){ a.classList.remove('selected'); });
+    el.classList.add('selected');
+    areaSeleccionada = el.getAttribute('data-val');
+    document.getElementById('areaInput').value = areaSeleccionada;
+  }
+}
+
+function updateChar() {
+  var val = document.getElementById('mensaje').value.length;
+  var el = document.getElementById('charCount');
+  el.textContent = val + ' / 2000';
+  el.className = 'char-count' + (val > 1800 ? (val >= 2000 ? ' over' : ' warning') : '');
+}
+
+function enviar() {
+  var err = document.getElementById('errorMsg');
+  err.classList.remove('show');
+
+  if(false && !tipoSeleccionado) {
+    err.textContent = 'Por favor selecciona el tipo de mensaje antes de enviar.';
+    err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth', block:'nearest'});
+    return;
+  }
+  var msg = document.getElementById('mensaje').value.trim();
+  if(!msg) {
+    err.textContent = 'El mensaje no puede estar vacío.';
+    err.classList.add('show');
+    document.getElementById('mensaje').focus();
+    return;
+  }
+
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  var form = document.getElementById('buzónForm');
+  var data = new FormData(form);
+
+  fetch('https://formspree.io/f/xqejaqyd', {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(function(r){
+    if(r.ok){
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Enviar mi mensaje 💌';
+      err.textContent = 'Hubo un problema al enviar. Intenta de nuevo o usa el buzón físico.';
+      err.classList.add('show');
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = 'Enviar mi mensaje 💌';
+    err.textContent = 'No se pudo conectar. Verifica tu internet e intenta de nuevo.';
+    err.classList.add('show');
+  });
+}
+</script>
+</body>
+</html>
